@@ -32,7 +32,7 @@ su - t -c '
   grep -q \"SELFTEST OK\" /tmp/said || { echo \"NOT OK: the app did not pass its self-test\"; exit 1; }
   if [ -d /voices ]; then
     rm -rf ~/.config/farming-life; mkdir -p ~/.local/share/farming-life/voices && cp /voices/*.onnx /voices/*.onnx.json ~/.local/share/farming-life/voices/
-    BP_SILENT= BP_TEST_AUDIO=1 BP_SPEED=20 BP_SELFTEST_CALLS=5 BP_KEEP_WAV=/out dbus-run-session -- ~/.local/bin/farming-life 2>&1 | grep -E \"SELFTEST|fell back\" | tee /tmp/said
+    BP_SILENT= BP_TEST_AUDIO=1 BP_SPEED=20 BP_SELFTEST_CALLS=12 BP_KEEP_WAV=/out dbus-run-session -- ~/.local/bin/farming-life 2>&1 | grep -E \"SELFTEST|fell back\" | tee /tmp/said
     grep -q \"SELFTEST OK\" /tmp/said || { echo \"NOT OK: with sound\"; exit 1; }
     echo \"Recordings kept: \$(ls /out | wc -l)\"
   fi
