@@ -252,6 +252,7 @@ window.appSelfTest = async () => {
 
 applyLooks();
 run(FL.start(G));
+{ const l = FL.leaving(G); if (l) away(l); }   // also for somebody who only comes to the sign-in page and leaves again
 setTimeout(loadAnimals, 300);
 // Every five seconds: did something on the farm become ready? Not on a phone that shows something else.
 setInterval(() => { if (ANDROID && document.hidden) return; try { run(FL.pulse(G)); } catch (e) { console.log("pulse: " + e); } }, 5000);
