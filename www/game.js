@@ -381,7 +381,7 @@ function signin(G, t) { G.P = null; go(G, "signin", { note: t || "" }); var n = 
 function taken(G, nm, but) { return Object.keys(G.store.players).some(function (k) { return k !== but && G.store.players[k].name.toLowerCase() === nm.toLowerCase(); }) ? "Somebody called " + nm + " already has a farm here. Choose another name." : ""; }
 function arrive(G, hi) {
   var ev = settleTime(G), P = G.P, f = fields(G), b = barn(G), l = [], w = D.WEATHER[weather(G)]; seenNow(G); if (!P.gave) { P.gave = 1; hi += " There is a present for your farm: " + coins(START) + "!"; dirty(G); }
-  if (!P.farm && !P.tips.farm) { P.tips.farm = 1; dirty(G); hi += " Your farm has no name yet. Press Y to give it one."; }
+  if (!P.farm && !P.tips.farm) { P.tips.farm = 1; dirty(G); hi += " Your farm has no name yet. To give it one, press Y, or the button You and your farm."; }
   if (f.ready) l.push(count(f.ready, "field is", "fields are") + " ready to harvest"); if (b.ready) l.push(count(b.ready, "animal has", "animals have") + " something for you"); if (jobsReady(G).length) l.push("the workshop is done");
   return home(G, hi + " " + w + (l.length ? " " + cap(list(l)) + "." : "")).concat(P.bell ? [snd("townbell", 0, 0.7)] : [snd("rooster", -0.4, 0.5)], ev);
 }
